@@ -1,101 +1,143 @@
-import Image from "next/image";
+import Header from "@/components/Header";
+import GuideCard from "@/components/GuideCard";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-700">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+        <Header />
+        <section className="space-y-6 md:space-y-8" aria-label="Exam guide sections">
+          <GuideCard
+            questionNumber="1"
+            timeEstimate="3–4 min"
+            title="Compute the determinant of a 2×2 or 3×3 matrix"
+            fastestMethod={
+              <>
+                For 2×2: use <strong>ad − bc</strong>. For 3×3: use Sarrus rule or
+                cofactor expansion along a row/column with many zeros.
+              </>
+            }
+            formula={`det(A) = ad - bc   (2×2)
+| a  b |
+| c  d |  = ad - bc
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+3×3: Sarrus rule or expand by row/column`}
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <ul className="list-disc list-inside space-y-2">
+              <li>
+                <strong>2×2:</strong> If A = [[a,b],[c,d]], then det(A) = ad − bc.
+              </li>
+              <li>
+                <strong>3×3:</strong> Use the rule of Sarrus or cofactor expansion.
+                Choose a row or column with the most zeros to minimize work.
+              </li>
+              <li>Check: If two rows or columns are proportional, det(A) = 0.</li>
+            </ul>
+          </GuideCard>
+
+          <GuideCard
+            questionNumber="2"
+            timeEstimate="4–5 min"
+            title="Find eigenvalues and eigenvectors"
+            fastestMethod={
+              <>
+                Solve <strong>det(A − λI) = 0</strong> for λ, then for each λ solve{" "}
+                <strong>(A − λI)v = 0</strong> for v. Use the trace and determinant
+                for 2×2 to get eigenvalues quickly.
+              </>
+            }
+            formula={`det(A - λI) = 0   →  find λ
+
+For 2×2: λ₁ + λ₂ = tr(A),  λ₁λ₂ = det(A)
+(A - λI)v = 0  →  find v for each λ`}
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <ul className="list-disc list-inside space-y-2">
+              <li>Eigenvalues: solve det(A − λI) = 0.</li>
+              <li>
+                For 2×2: λ₁ + λ₂ = trace(A), λ₁ · λ₂ = det(A). Use these to get
+                λ₁, λ₂ without fully expanding the characteristic polynomial.
+              </li>
+              <li>Eigenvectors: for each λ, solve (A − λI)v = 0 (nonzero v).</li>
+            </ul>
+          </GuideCard>
+
+          <GuideCard
+            questionNumber="3"
+            timeEstimate="3–4 min"
+            title="Matrix multiplication and powers"
+            fastestMethod={
+              <>
+                Do one row × one column at a time. For <strong>A²</strong> or{" "}
+                <strong>Aⁿ</strong>, if A is diagonalizable use Aⁿ = P Dⁿ P⁻¹ with
+                D diagonal.
+              </>
+            }
+            formula={`(AB)_{ij} = row i of A · column j of B
+
+If A = P D P⁻¹ then Aⁿ = P Dⁿ P⁻¹
+(D diagonal ⇒ Dⁿ = diagonal of λᵢⁿ)`}
+          >
+            <ul className="list-disc list-inside space-y-2">
+              <li>(AB)ᵢⱼ = (row i of A) · (column j of B). Do one entry at a time.</li>
+              <li>If A = P D P⁻¹ with D diagonal, then Aⁿ = P Dⁿ P⁻¹.</li>
+              <li>Dⁿ is the diagonal matrix with (λᵢ)ⁿ on the diagonal.</li>
+            </ul>
+          </GuideCard>
+
+          <GuideCard
+            questionNumber="4"
+            timeEstimate="4–5 min"
+            title={"Inverse of a 2×2 matrix and Cramer's rule"}
+            fastestMethod={
+              <>
+                For 2×2: <strong>A⁻¹ = (1/det A) · [[d,−b],[−c,a]]</strong>. For
+                Ax = b, xᵢ = det(Aᵢ)/det(A) where Aᵢ is A with column i replaced by
+                b.
+              </>
+            }
+            formula={`2×2: A⁻¹ = 1/(ad-bc) · | d  -b |
+                            | -c  a  |
+
+Cramer: x_i = det(A_i) / det(A)
+A_i = A with column i replaced by b`}
+          >
+            <ul className="list-disc list-inside space-y-2">
+              <li>
+                For invertible 2×2 matrix A = [[a,b],[c,d]], A⁻¹ = (1/(ad−bc)) ·
+                [[d,−b],[−c,a]].
+              </li>
+              <li>{"Cramer's rule: xᵢ = det(Aᵢ) / det(A), Aᵢ = A with column i replaced by b."}</li>
+              <li>Use Cramer for small systems when you need one component.</li>
+            </ul>
+          </GuideCard>
+
+          <GuideCard
+            questionNumber="5"
+            timeEstimate="3–4 min"
+            title="Rank, nullity, and linear independence"
+            fastestMethod={
+              <>
+                Row reduce to REF: <strong>rank = # pivot columns</strong>,{" "}
+                nullity = n − rank. Vectors are linearly independent iff the
+                matrix with them as columns has full column rank.
+              </>
+            }
+            formula={`rank(A) = # pivot columns (after REF)
+nullity(A) = n - rank(A)
+rank(A) + nullity(A) = n (columns)`}
+          >
+            <ul className="list-disc list-inside space-y-2">
+              <li>Rank = number of pivot columns in any REF of A.</li>
+              <li>Nullity = number of columns − rank = dim(null space).</li>
+              <li>rank(A) + nullity(A) = number of columns of A.</li>
+              <li>Columns are linearly independent iff rank = number of columns.</li>
+            </ul>
+          </GuideCard>
+        </section>
+        <footer className="mt-12 md:mt-16 text-center text-white/80 text-sm">
+          <p>Linear Algebra Exam Quick Guide — Good luck on your makeup exam.</p>
+        </footer>
+      </div>
     </div>
   );
 }
